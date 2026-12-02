@@ -4,6 +4,11 @@ class Easytier < Formula
   version "2.6.4"
   license "LGPL-3.0-only"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/EasyTier/EasyTier/releases/download/v#{version}/easytier-macos-aarch64-v#{version}.zip"
@@ -15,18 +20,13 @@ class Easytier < Formula
     end
   end
 
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
-
   def install
     bin.install "easytier-core", "easytier-cli"
   end
 
-  def post_install
-    (etc/"easytier").mkpath
-    (var/"log/easytier").mkpath
+  post_install_steps do
+    mkdir_p "easytier", base: :etc
+    mkdir_p "log/easytier", base: :var
   end
 
   def caveats
