@@ -5,7 +5,7 @@ class Easytier < Formula
 
   # Follows the newest vX.Y.Z release tag, prereleases included.
   livecheck do
-    url "https://github.com/EasyTier/EasyTier.git"
+    url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
     strategy :git
   end
