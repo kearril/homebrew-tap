@@ -27,7 +27,11 @@ jobs:
           formula=Formula/easytier.rb
           tag=$(gh api repos/EasyTier/EasyTier/releases/latest --jq .tag_name)
           version=${tag#v}
-          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$formula")
+          current=$(grep -oE 'easytier-macos-aarch64-v[0-9][^"]*\.zip' "$formula" | sed -E 's/^easytier-macos-aarch64-v(.*)\.zip$/\1/')
+          if [ -z "$current" ]; then
+            echo "cannot read current version from $formula" >&2
+            exit 1
+          fi
           if [ "$version" = "$current" ]; then
             echo "easytier already at $current"
             exit 0
@@ -37,16 +41,17 @@ jobs:
             url="https://github.com/EasyTier/EasyTier/releases/download/${tag}/easytier-macos-${arch}-${tag}.zip"
             sums[$arch]=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
           done
-          VERSION="$version" ARM="${sums[aarch64]}" INTEL="${sums[x86_64]}" python3 - "$formula" <<'EOF'
+          CURRENT="$current" VERSION="$version" ARM="${sums[aarch64]}" INTEL="${sums[x86_64]}" python3 - "$formula" <<'EOF'
           import os, re, sys
           path = sys.argv[1]
+          cur, new = os.environ["CURRENT"], os.environ["VERSION"]
           text = open(path, encoding="utf-8").read()
-          text, n = re.subn(r'^  version ".*"$', f'  version "{os.environ["VERSION"]}"', text, count=1, flags=re.M)
-          assert n == 1, "version line not found"
           for arch, sha in (("aarch64", os.environ["ARM"]), ("x86_64", os.environ["INTEL"])):
-              pattern = rf'(easytier-macos-{arch}-v#{{version}}\.zip"\n\s+sha256 ")[0-9a-f]{{64}}(")'
-              text, n = re.subn(pattern, rf'\g<1>{sha}\g<2>', text)
-              assert n == 1, f"sha256 for {arch} not found"
+              old_url = f"download/v{cur}/easytier-macos-{arch}-v{cur}.zip"
+              new_url = f"download/v{new}/easytier-macos-{arch}-v{new}.zip"
+              pattern = rf'({re.escape(old_url)}"\n\s+sha256 ")[0-9a-f]{{64}}(")'
+              text, n = re.subn(pattern, lambda m: m.group(1).replace(old_url, new_url) + sha + m.group(2), text)
+              assert n == 1, f"url/sha256 for {arch} not found"
           open(path, "w", encoding="utf-8").write(text)
           EOF
           git config user.name "github-actions[bot]"

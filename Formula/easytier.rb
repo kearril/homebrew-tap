@@ -1,7 +1,6 @@
 class Easytier < Formula
   desc "Simple, decentralized mesh VPN with WireGuard support (CLI: core + cli)"
   homepage "https://github.com/EasyTier/EasyTier"
-  version "2.6.4"
   license "LGPL-3.0-only"
 
   livecheck do
@@ -11,11 +10,11 @@ class Easytier < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/EasyTier/EasyTier/releases/download/v#{version}/easytier-macos-aarch64-v#{version}.zip"
+      url "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-aarch64-v2.6.4.zip"
       sha256 "4be1882d1aa36d31c1d6ba0596f2cf8a097e371f8da124212324b2e0f8df7e4b"
     end
     on_intel do
-      url "https://github.com/EasyTier/EasyTier/releases/download/v#{version}/easytier-macos-x86_64-v#{version}.zip"
+      url "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-x86_64-v2.6.4.zip"
       sha256 "89fc28a6e6995259d76ce3f11775220e8a21c760e94df91a6a9db30a69b6982e"
     end
   end
