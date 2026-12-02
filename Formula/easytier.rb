@@ -3,19 +3,21 @@ class Easytier < Formula
   homepage "https://github.com/EasyTier/EasyTier"
   license "LGPL-3.0-only"
 
+  # Follows the newest vX.Y.Z release tag, prereleases included.
   livecheck do
-    url :stable
-    strategy :github_latest
+    url "https://github.com/EasyTier/EasyTier.git"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :git
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-aarch64-v2.6.4.zip"
-      sha256 "4be1882d1aa36d31c1d6ba0596f2cf8a097e371f8da124212324b2e0f8df7e4b"
+      url "https://github.com/EasyTier/EasyTier/releases/download/v2.7.1/easytier-macos-aarch64-v2.7.1.zip"
+      sha256 "3a1f660237de475cba4a9644b95e04469c4f78c617c9a68e9cd7f41d9706f94d"
     end
     on_intel do
-      url "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-x86_64-v2.6.4.zip"
-      sha256 "89fc28a6e6995259d76ce3f11775220e8a21c760e94df91a6a9db30a69b6982e"
+      url "https://github.com/EasyTier/EasyTier/releases/download/v2.7.1/easytier-macos-x86_64-v2.7.1.zip"
+      sha256 "26693f4aa684b4420c04dccfe282120df670dcb1100ead4ad82fe09c1a93ce15"
     end
   end
 

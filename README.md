@@ -5,7 +5,7 @@ Homebrew formulae for tools by [kearril](https://github.com/kearril), plus CLI b
 | Formula | What | Updates |
 | :--- | :--- | :--- |
 | `tacit` | [TacitMemory](https://github.com/kearril/tacit-memory) | pushed by its release workflow |
-| `easytier` | [EasyTier](https://github.com/EasyTier/EasyTier) CLI (`easytier-core`, `easytier-cli`), macOS | daily `bump-easytier` workflow, stable releases only |
+| `easytier` | [EasyTier](https://github.com/EasyTier/EasyTier) CLI (`easytier-core`, `easytier-cli`), macOS | daily `bump-easytier` workflow, newest release tag (prereleases included) |
 
 ## Usage
 
