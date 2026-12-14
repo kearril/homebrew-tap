@@ -1,24 +1,24 @@
 class Tacit < Formula
   desc "Local-first, plain-Markdown personal context layer shared by AI agents across clients and machines"
   homepage "https://github.com/kearril/tacit-context"
-  version "2.1.0"
+  version "2.1.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/kearril/tacit-context/releases/download/v2.1.0/tacit-2.1.0-osx-arm64.tar.gz"
-      sha256 "b0b42f88d57b0d98ba1bf3c2a20957ad2ee4a720e22e69022e2ef8178b49653e"
+      url "https://github.com/kearril/tacit-context/releases/download/v2.1.1/tacit-2.1.1-osx-arm64.tar.gz"
+      sha256 "277c107e27e6dcff6bad37fab3536fc8f45801059e08bfed8aa4832e0cf2904e"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/kearril/tacit-context/releases/download/v2.1.0/tacit-2.1.0-linux-x64.tar.gz"
-      sha256 "5217fadc27d79620452cc5a503a275b00127d55a2f2ba7312aea8ae00f9d8bd3"
+      url "https://github.com/kearril/tacit-context/releases/download/v2.1.1/tacit-2.1.1-linux-x64.tar.gz"
+      sha256 "927ecf45777f38ea468cf6ce034b92e437219c3329b5d6f8dc3a0e63a53865c5"
     end
     on_arm do
-      url "https://github.com/kearril/tacit-context/releases/download/v2.1.0/tacit-2.1.0-linux-arm64.tar.gz"
-      sha256 "7d7fddf05a302f4ed1c09f91c16880585b9a1ed9b1439e01f6dc8986a41bf073"
+      url "https://github.com/kearril/tacit-context/releases/download/v2.1.1/tacit-2.1.1-linux-arm64.tar.gz"
+      sha256 "293ae65c7e3f7f28e5f961cc449ae3f70e657e4238f032d912cad8d4a48a4661"
     end
   end
 
